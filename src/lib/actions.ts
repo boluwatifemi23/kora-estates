@@ -1,6 +1,7 @@
 "use server";
 import { after } from "next/server";
 import { enqueue, processQueue } from "./hubspot";
+import { runDue } from "./automation";
 import { ESTATES } from "./estates-data";
 import { createEnquiry } from "./leads";
 import { BUDGETS, PAYMENTS, TIMELINES } from "./options";
@@ -51,6 +52,7 @@ export async function submitEnquiry(fd: FormData): Promise<EnquiryResult> {
   const now = await getNow();
   const r = await createEnquiry({ name, email, phone: phone!, estate, unit: unit ?? est!.units[0].id, budget, timeline, payment, message: str(fd, "message", 600), slot, guests, source, utm }, now, "live");
   // BR-07: into HubSpot. Saved first, sent after the buyer sees the thank-you page, retried if it fails.
+  await runDue(now); // sends the welcome email straight away
   await enqueue("upsert_lead", r.leadId);
   after(() => processQueue(5).catch(() => {}));
   return { ok: true, leadId: r.leadId };

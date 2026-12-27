@@ -3,7 +3,8 @@ import clsx from "clsx";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, Columns3, Gauge, Plug, Users } from "lucide-react";
+import { ArrowLeft, Columns3, Gauge, Mail, Plug, Users } from "lucide-react";
+import { DemoClock } from "./DemoClock";
 import { Mark } from "@/components/site/Logo";
 import { ViewAs } from "./ViewAs";
 import type { Role } from "@/lib/personas";
@@ -12,6 +13,7 @@ const NAV = [
   { href: "/console", label: "Today", icon: Gauge, roles: ["manager", "agent", "marketing"] },
   { href: "/console/leads", label: "Leads", icon: Users, roles: ["manager", "agent", "marketing"] },
   { href: "/console/pipeline", label: "Pipeline", icon: Columns3, roles: ["manager", "agent", "marketing"] },
+  { href: "/console/messages", label: "Messages", icon: Mail, roles: ["manager", "agent", "marketing"] },
   { href: "/console/hubspot", label: "HubSpot", icon: Plug, roles: ["manager", "marketing"] },
 ];
 
@@ -35,10 +37,7 @@ export function ConsoleShell({ viewer, role, clock, badges, children }: { viewer
           ))}
         </nav>
         <div className="mt-auto space-y-3">
-          <div className="rounded-2xl bg-white/5 p-3 text-sm">
-            <p className="text-xs uppercase tracking-wider text-plum-300">Demo clock</p>
-            <p className="mt-1 font-semibold text-white">{clock}</p>
-          </div>
+          <DemoClock clock={clock} />
           <Link href="/" className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold hover:bg-white/5"><ArrowLeft size={16} />Back to the website</Link>
         </div>
       </aside>
@@ -48,7 +47,7 @@ export function ConsoleShell({ viewer, role, clock, badges, children }: { viewer
           <Link href="/console" className="flex items-center gap-2 lg:hidden"><Mark size={32} /><span className="display font-semibold text-plum-800">Kora Sales</span></Link>
           <p className="hidden text-sm text-muted lg:block"><span className="rounded-full bg-lime-400 px-2 py-0.5 text-xs font-bold text-plum-950">Demo</span> Kora Estates is fictional. Changes sync to HubSpot when connected.</p>
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-plum-50 px-3 py-1.5 text-xs font-semibold text-plum-800 lg:hidden">{clock}</span>
+            <span className="lg:hidden"><DemoClock clock={clock} compact /></span>
             <ViewAs current={viewer} />
           </div>
         </div>

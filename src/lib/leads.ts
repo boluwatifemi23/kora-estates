@@ -4,6 +4,7 @@ import { scoreLead, type Grade } from "./scoring";
 import { getSetting, setSetting } from "./settings";
 import { addWorkingHours } from "./time";
 import { ESTATES } from "./estates-data";
+import { enrol, scheduleInspection, stopSequence } from "./automation";
 
 const { leads, deals, activities, timers, inspections, agents } = schema;
 
@@ -73,6 +74,7 @@ export async function createEnquiry(input: EnquiryInput, now: string, origin: "d
       { leadId, kind: "assign", by: "System", note: `Scored ${s.score} (${s.grade}) and assigned to ${agent.name}`, at: now },
     ]);
     await db.insert(timers).values({ leadId, rule: "first-call", dueAt: await firstCallDue(s.grade, now) });
+    await enrol(leadId, s.grade, now); // BR-17: the welcome email goes out on the next engine run
   }
 
   // one open deal per buyer and estate
@@ -83,8 +85,10 @@ export async function createEnquiry(input: EnquiryInput, now: string, origin: "d
     await db.update(deals).set({ stage: "booked", stageChangedAt: now }).where(eq(deals.id, deal.id));
   }
   if (input.slot) {
-    await db.insert(inspections).values({ leadId, dealId: deal.id, estate: input.estate, at: input.slot, guests: input.guests, status: "booked" });
+    const ins = (await db.insert(inspections).values({ leadId, dealId: deal.id, estate: input.estate, at: input.slot, guests: input.guests, status: "booked" }).returning().get())!;
     await db.insert(activities).values({ leadId, kind: "inspection", by: input.name, note: `Inspection booked for ${input.slot.replace("T", " at ")}`, at: now });
+    await scheduleInspection(ins.id, now);
+    if (!isNew) await stopSequence(leadId, "Inspection booked", now);
   }
   const agent = await db.select().from(agents).where(eq(agents.id, agentId)).get();
   return { leadId, isNew, agent, grade: s.grade };

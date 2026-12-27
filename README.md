@@ -2,13 +2,13 @@
 
 A demo property developer website whose enquiries are scored, assigned to sales agents and followed up automatically, with a real HubSpot CRM connection (from Stage 2).
 
-**Current zip:** `kora-estates-stage3.zip`
+**Current zip:** `kora-estates-stage4.zip`
 
 ## Run it on your laptop (Windows cmd)
 
 ```
 cd /d C:\Users\Hello
-tar -xf "%USERPROFILE%\Downloads\kora-estates-stage3.zip" -C .
+tar -xf "%USERPROFILE%\Downloads\kora-estates-stage4.zip" -C .
 cd kora-estates
 npm install
 npm run db:setup
@@ -77,6 +77,35 @@ What's in it:
   - **Note**, and **Reassign** (manager only, with a reason).
 - **Pipeline:** a board by stage with totals and win chances, plus open value, forecast and won in the last 30 days. Drag cards between stages, or drop one on Lost and pick a reason. On a phone, each card has a "Move to" menu. Filter by estate.
 - Every change is written to the timeline and queued for HubSpot.
+
+## Stage 4: automation
+
+- **Demo clock** (bottom of the sidebar; on phones, the 1h and 1d buttons at the top): **+1 hour** and **+1 day** move time forward in working time (Monday to Saturday, 8am to 6pm, skipping Sundays and holidays), and every rule that falls due runs. A message tells you what the system did. **Reset demo** puts everything back to Saturday 9 January, 9am. Two first calls are already late when the demo starts.
+- **First-call rule:** Hot leads must be called within 1 working hour, Warm within 4, Cold within 1 working day.
+  - When the time passes, the agent gets a reminder.
+  - At twice the time, the lead moves to the next agent.
+  - After two moves, it goes to Zainab, the sales manager.
+  - A reached call, a booked inspection or a closed deal stops the timers.
+- **Email sequences:**
+  - Hot: day 0, 1, 3 and 7
+  - Warm: day 0, 2, 5 and 10
+  - Cold: day 0, 7 and 21
+  - The welcome email goes out the moment someone enquires.
+  - A sequence stops when the agent reaches them, they book an inspection, the deal closes or they unsubscribe.
+- **Inspections:** a confirmation when booked, a reminder at 4pm the day before and another at 7am on the day, by email and WhatsApp. Marking "They didn't come" sends a missed-inspection email and moves the deal back to Contacted.
+- **Messages page:** every email and WhatsApp message with a preview exactly as the buyer sees it, alerts to staff, and an **Automation log** of every rule that ran.
+- **Unsubscribe** link in every buyer email (signed, so it can't be faked).
+- **Real email, to you only:** emails are shown on screen unless you add a Resend key. With it, emails to your own address arrive for real. Resend's free test sender can only email its account owner, and the app keeps to that too. There is a cap of 90 a day.
+
+### Turn on real email
+
+1. Sign up free at https://resend.com with your Gmail, then create an API key (API Keys, then Create).
+2. Add to `.env.local`:
+   ```
+   RESEND_API_KEY=re_...
+   OWNER_EMAIL=the-gmail-you-signed-up-with@gmail.com
+   ```
+3. Restart `npm run dev`, then enquire on the website using that Gmail. The welcome email arrives in seconds. Book an inspection too, then move the clock to get the reminders.
 
 ## Stack
 

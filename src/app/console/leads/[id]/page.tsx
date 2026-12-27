@@ -5,6 +5,8 @@ import { Avatar, Card, GradePill, StagePill } from "@/components/console/ui";
 import { LeadActions } from "@/components/console/LeadActions";
 import { MarkInspection, StageStepper } from "@/components/console/StageStepper";
 import { ScoreRing } from "@/components/console/ScoreRing";
+import { MessageList } from "@/components/console/MessageList";
+import { TEMPLATE_LABEL } from "@/lib/email";
 import { agentsList, getLeadDetail } from "@/lib/console-data";
 import { ESTATES } from "@/lib/estates-data";
 import { hasToken, portalId } from "@/lib/hubspot";
@@ -29,7 +31,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   const id = Number((await params).id);
   const [v, now, data, agents, portal] = await Promise.all([getViewer(), getNow(), getLeadDetail(id), agentsList(), portalId()]);
   if (!data) notFound();
-  const { lead, deals, activities, inspections, agent, sync, timer } = data;
+  const { lead, deals, activities, inspections, agent, sync, timer, messages } = data;
   if (!canSeeLead(v, lead.agentId)) {
     return (
       <div className="mx-auto max-w-lg py-16 text-center">
@@ -104,6 +106,13 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
                 ))}
               </ul>
             </Card>
+          )}
+
+          {messages.length > 0 && (
+            <section>
+              <h2 className="display mb-3 text-xl font-semibold text-plum-800">Messages {lead.optedOut && <span className="ml-2 rounded-full bg-stone-100 px-2 py-0.5 align-middle text-xs font-bold text-muted">Unsubscribed</span>}</h2>
+              <MessageList showLead={false} items={messages.map((m) => ({ id: m.id, leadId: m.leadId, leadName: lead.name, channel: m.channel, template: m.template, label: TEMPLATE_LABEL[m.template] ?? m.template, subject: m.subject, body: m.body, to: m.to, status: m.status, when: fmtWhen(m.at, now) }))} />
+            </section>
           )}
 
           <Card className="p-5">

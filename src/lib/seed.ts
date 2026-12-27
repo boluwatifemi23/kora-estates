@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { AGENTS, ESTATES } from "./estates-data";
 import { BUDGETS, LOST_REASONS } from "./options";
@@ -36,7 +37,7 @@ export async function seedDemo() {
   const end = parse(NOW);
   const leadRows: (typeof leads.$inferInsert)[] = [];
   const plan: { stage: string; created: string; agent: string; estate: string; amount: number; payment: string; lost?: string; inspection?: string }[] = [];
-  const usedNames = new Set<string>();
+  const usedNames = new Set<string>(["Femi Lawal", "Hauwa Danjuma", "Adaeze Okonkwo", "Chuka Ekwueme", "Ronke Salami"]);
   let rr = 0;
 
   for (let d = new Date(start); d < end; d.setUTCDate(d.getUTCDate() + 1)) {
@@ -85,8 +86,8 @@ export async function seedDemo() {
   // today's fresh enquiries, for the queue: a few overdue, a few just in
   // minutes before the demo clock: Femi (hot) and Hauwa (warm) came in on Friday afternoon, so their first calls are already late
   const fresh: [string, string, string, string, string, string, number][] = [
-    ["Femi Lawal", "kora-gardens", "450", "20-40", "3m", "outright", -(16 * 60 + 20)],
-    ["Hauwa Danjuma", "kora-bay", "300", "10-20", "3m", "plan", -(19 * 60)],
+    ["Femi Lawal", "kora-gardens", "450", "20-40", "3m", "outright", -(15 * 60 + 30)],
+    ["Hauwa Danjuma", "kora-bay", "300", "10-20", "3m", "plan", -(18 * 60 + 30)],
     ["Adaeze Okonkwo", "kora-heights", "4t", "80+", "3m", "outright", -40],
     ["Chuka Ekwueme", "kora-court", "3b", "40-80", "6m", "plan", -25],
     ["Ronke Salami", "kora-gardens", "300", "10-20", "later", "unsure", -10],
@@ -147,5 +148,21 @@ export async function seedDemo() {
   for (let i = 0; i < acts.length; i += 400) await db.insert(activities).values(acts.slice(i, i + 400));
   if (timerRows.length) await db.insert(timers).values(timerRows);
   if (insp.length) await db.insert(inspections).values(insp.map((x) => ({ leadId: inserted[x.leadIdx].id, dealId: dealIds[x.leadIdx].id, estate: dealIds[x.leadIdx].estate, at: x.at, guests: x.at > NOW ? 1 : 1 + Math.floor(rand() * 2), status: dealRows[x.leadIdx].stage === "lost" && x.status === "booked" ? ("cancelled" as const) : x.status })));
+  // welcome emails for the last two weeks of enquiries, then run the engine up to the demo clock
+  const recent = inserted.filter((l) => l.createdAt >= addDays(NOW, -14));
+  if (recent.length) await db.insert(enrolments).values(recent.map((l) => ({ leadId: l.id, sequence: l.grade, step: 0, nextAt: l.createdAt })));
+  // reminders for inspections still to come
+  const upcoming = await db.select().from(inspections).all();
+  const remind = upcoming.filter((i) => i.status === "booked" && i.at > NOW).flatMap((i) => [
+    { leadId: i.leadId, rule: `insp-eve:${i.id}`, dueAt: addDays(i.at, -1).slice(0, 10) + "T16:00" },
+    { leadId: i.leadId, rule: `insp-morning:${i.id}`, dueAt: i.at.slice(0, 10) + "T07:00" },
+  ]).filter((t) => t.dueAt > NOW);
+  if (remind.length) await db.insert(timers).values(remind);
+  const { runDue } = await import("./automation");
+  await runDue(NOW);
+  // leads already called don't get follow-ups; only the welcome went out
+  const called = new Set(inserted.filter((l) => l.firstCallAt).map((l) => l.id));
+  for (const e of await db.select().from(enrolments).all()) if (called.has(e.leadId) && !e.stoppedReason) await db.update(enrolments).set({ stoppedReason: "Agent reached them", nextAt: null }).where(eq(enrolments.id, e.id));
+  await db.delete(hubspotSync);
   return { leads: inserted.length, deals: dealIds.length, won: dealRows.filter((d) => d.stage === "won").length, now: NOW };
 }

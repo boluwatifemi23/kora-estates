@@ -10,6 +10,8 @@ export const DEFAULTS = {
   rr_last: "",
   hubspot_portal: "",
   hubspot_last_pull: "",
+  email_day: { day: "", n: 0 },
+  last_run: { at: "", reminders: 0, reassigned: 0, escalated: 0, emails: 0, inspections: 0 },
 };
 type Key = keyof typeof DEFAULTS;
 
