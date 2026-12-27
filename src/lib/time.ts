@@ -75,3 +75,4 @@ export function fmtTime(s: string) {
 }
 export const fmtWhen = (s: string, now: string) => `${s.slice(0, 10) === now.slice(0, 10) ? "Today" : fmtDay(s)}, ${fmtTime(s)}`;
 export const weekday = (s: string) => parse(s).getUTCDay();
+export const shortDay = (ymd: string) => { const d = parse(ymd.slice(0, 10) + "T00:00"); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };

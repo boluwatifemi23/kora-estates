@@ -2,13 +2,13 @@
 
 A demo property developer website whose enquiries are scored, assigned to sales agents and followed up automatically, with a real HubSpot CRM connection (from Stage 2).
 
-**Current zip:** `kora-estates-stage4.zip`
+**Current zip:** `kora-estates-stage5.zip`
 
 ## Run it on your laptop (Windows cmd)
 
 ```
 cd /d C:\Users\Hello
-tar -xf "%USERPROFILE%\Downloads\kora-estates-stage4.zip" -C .
+tar -xf "%USERPROFILE%\Downloads\kora-estates-stage5.zip" -C .
 cd kora-estates
 npm install
 npm run db:setup
@@ -112,3 +112,11 @@ What's in it:
 Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM with libSQL (a local file, Turso when live), Motion, Fraunces and Manrope fonts.
 
 Kora Estates, its estates, staff and buyers are fictional. Prices are illustrative.
+
+## Stage 5: dashboard, exports and settings
+
+- **Dashboard** (`/console/dashboard`, manager and marketing): enquiries, enquiry-to-deposit rate, median speed to first call, no-show rate and a weighted forecast. Charts for enquiries per week by source, how far buyers get, forecast by stage and lost reasons. Tables for sources, agents and estates, each with **Export to Excel**. Switch between 30 and 60 days.
+- **Leads export**: the Leads page exports whatever the current filters show.
+- **Settings** (`/console/settings`): first-call time limits, lead scoring (with a live "try it on a buyer" preview and an option to rescore every open lead), agent availability (away agents are skipped for new leads) and the wording of every automatic email, with merge fields `{first} {agent} {estate} {area} {price} {slot}`.
+- **Audit log**: every settings change is recorded with who, what and when, and can be exported.
+- Only Zainab (manager) can change settings. Tobi (marketing) can read them. Agents don't see Dashboard or Settings.

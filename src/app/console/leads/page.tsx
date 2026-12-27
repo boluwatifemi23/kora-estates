@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
 import { LeadFilters } from "@/components/console/LeadFilters";
+import { ExportExcel } from "@/components/ExportExcel";
+import { BUDGETS, PAYMENTS, TIMELINES } from "@/lib/options";
 import { Avatar, GradePill, PageHead, StagePill } from "@/components/console/ui";
 import { agentsList, getLeads } from "@/lib/console-data";
 import { ESTATES } from "@/lib/estates-data";
@@ -23,7 +25,8 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
   const estate = Object.fromEntries(ESTATES.map((e) => [e.slug, e.name]));
   return (
     <div className="flex flex-col gap-5">
-      <PageHead eyebrow={v.role === "agent" ? "Your leads" : "All leads"} title="Leads" sub={`${rows.length} ${rows.length === 1 ? "buyer" : "buyers"}${Object.values(f).some(Boolean) ? " match" : ""}. Newest first.`} />
+      <PageHead eyebrow={v.role === "agent" ? "Your leads" : "All leads"} title="Leads" sub={`${rows.length} ${rows.length === 1 ? "buyer" : "buyers"}${Object.values(f).some(Boolean) ? " match" : ""}. Newest first.`}
+        action={<ExportExcel label="Export these to Excel" name={`kora-leads-${now.slice(0, 10)}.xlsx`} rows={[["Received", "Name", "Phone", "Email", "Estate", "Budget", "Buying", "Paying", "Source", "Score", "Grade", "Agent", "Stage", "Deal value (NGN)", "Lost reason"], ...rows.map(({ l, d }) => [l.createdAt.replace("T", " "), l.name, l.phone, l.email ?? "", estate[d?.estate ?? l.estate], BUDGETS.find((b) => b.key === l.budget)?.label ?? "", TIMELINES.find((t) => t.key === l.timeline)?.label ?? "", PAYMENTS.find((p) => p.key === l.payment)?.label ?? "", SOURCE_LABEL[l.source], l.score, l.grade, name[l.agentId ?? ""] ?? "", d ? STAGE_LABEL[d.stage as Stage] : "", d?.amount ?? 0, d?.lostReason ?? ""])]} />} />
       <Suspense><LeadFilters agents={agents.filter((a) => a.role === "agent").map((a) => ({ value: a.id, label: a.name }))} estates={ESTATES.map((e) => ({ value: e.slug, label: e.name }))} showAgent={v.role !== "agent"} /></Suspense>
 
       <div className="hidden overflow-hidden rounded-3xl border border-line bg-white md:block">

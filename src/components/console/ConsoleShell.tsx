@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, Columns3, Gauge, Mail, Plug, Users } from "lucide-react";
+import { ArrowLeft, BarChart3, Columns3, Gauge, Mail, Plug, Settings, Users } from "lucide-react";
 import { DemoClock } from "./DemoClock";
 import { Mark } from "@/components/site/Logo";
 import { ViewAs } from "./ViewAs";
@@ -13,14 +13,18 @@ const NAV = [
   { href: "/console", label: "Today", icon: Gauge, roles: ["manager", "agent", "marketing"] },
   { href: "/console/leads", label: "Leads", icon: Users, roles: ["manager", "agent", "marketing"] },
   { href: "/console/pipeline", label: "Pipeline", icon: Columns3, roles: ["manager", "agent", "marketing"] },
+  { href: "/console/dashboard", label: "Dashboard", icon: BarChart3, roles: ["manager", "marketing"] },
   { href: "/console/messages", label: "Messages", icon: Mail, roles: ["manager", "agent", "marketing"] },
   { href: "/console/hubspot", label: "HubSpot", icon: Plug, roles: ["manager", "marketing"] },
+  { href: "/console/settings", label: "Settings", icon: Settings, roles: ["manager", "marketing"] },
 ];
 
 export function ConsoleShell({ viewer, role, clock, badges, children }: { viewer: string; role: Role; clock: string; badges: Record<string, number>; children: React.ReactNode }) {
   const path = usePathname();
   const nav = NAV.filter((n) => n.roles.includes(role));
   const isOn = (href: string) => (href === "/console" ? path === "/console" : path.startsWith(href));
+  // phones get five tabs; Settings and HubSpot sit behind "More"
+  const tabs = nav.length > 5 ? [...nav.filter((n) => !["/console/settings", "/console/hubspot"].includes(n.href)), { href: "/console/more", label: "More", icon: Settings, roles: [] }] : nav;
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-mist lg:pl-64">
@@ -56,8 +60,8 @@ export function ConsoleShell({ viewer, role, clock, badges, children }: { viewer
       <main id="main" className="mx-auto max-w-7xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur-md lg:hidden" aria-label="Console">
-        <div className="mx-auto grid max-w-md" style={{ gridTemplateColumns: `repeat(${nav.length}, 1fr)` }}>
-          {nav.map((n) => (
+        <div className="mx-auto grid max-w-md" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
+          {tabs.map((n) => (
             <Link key={n.href} href={n.href} aria-current={isOn(n.href) ? "page" : undefined} className={clsx("relative flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold", isOn(n.href) ? "text-plum-800" : "text-muted")}>
               {isOn(n.href) && <motion.span layoutId="tab-on" className="absolute top-0 h-1 w-10 rounded-full bg-lime-500" />}
               <span className="relative"><n.icon size={21} />{!!badges[n.href] && <span className="absolute -right-3 -top-1.5 rounded-full bg-danger px-1.5 text-[10px] font-bold text-white">{badges[n.href]}</span>}</span>

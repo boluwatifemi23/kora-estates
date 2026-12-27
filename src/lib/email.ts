@@ -112,10 +112,17 @@ async function capOk() {
 }
 
 /** Writes the email, and sends it through Resend when it's going to the owner. */
+/** Fills {first}, {agent}, {estate}, {area}, {price} and {slot} in a template the manager edited. */
+export function fill(text: string, c: Ctx) {
+  return text.replace(/\{(first|agent|estate|area|price|slot)\}/g, (_, k: string) => (k === "price" ? naira(c.price) : k === "slot" ? (c.slotLong ?? c.slot ?? "the next inspection") : String((c as Record<string, unknown>)[k] ?? "")));
+}
+export const defaultText = (key: string, c: Ctx) => ({ subject: TEMPLATES[key].subject(c), body: TEMPLATES[key].lines(c).join("\n\n") });
+
 export async function sendEmail(o: { leadId: number; to: string | null; template: string; ctx?: Ctx; subject?: string; lines?: string[]; at: string; internal?: boolean }) {
   const t = TEMPLATES[o.template];
-  const subject = o.subject ?? t.subject(o.ctx!);
-  const lines = o.lines ?? t.lines(o.ctx!);
+  const custom = !o.internal && o.ctx ? (await getSetting("templates"))[o.template] : undefined;
+  const subject = o.subject ?? (custom ? fill(custom.subject, o.ctx!) : t.subject(o.ctx!));
+  const lines = o.lines ?? (custom ? fill(custom.body, o.ctx!).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean) : t.lines(o.ctx!));
   const html = renderEmail(lines, t?.cta?.(o.ctx!), o.internal ? null : o.leadId);
   const to = (o.to ?? "").toLowerCase();
   let status: "sent" | "shown" | "held" | "failed" = "shown";

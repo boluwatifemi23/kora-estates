@@ -1,5 +1,5 @@
 import { BUDGETS } from "./options";
-import { DEFAULTS } from "./settings";
+import { DEFAULTS } from "./defaults";
 
 export type ScoreInput = { budget: string; price: number; timeline: string; payment: string; wantsInspection: boolean; source: string; email?: string | null; phone?: string | null };
 export type Grade = "hot" | "warm" | "cold";
