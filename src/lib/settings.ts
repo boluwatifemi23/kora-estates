@@ -8,6 +8,8 @@ export const DEFAULTS = {
   bands: { hot: 70, warm: 40 },
   limits: { hot: 1, warm: 4, cold: 10 }, // working hours; 10 = one working day
   rr_last: "",
+  hubspot_portal: "",
+  hubspot_last_pull: "",
 };
 type Key = keyof typeof DEFAULTS;
 

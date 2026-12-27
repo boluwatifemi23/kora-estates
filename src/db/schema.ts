@@ -127,7 +127,7 @@ export const hubspotSync = sqliteTable("hubspot_sync", {
   op: text("op").notNull(),
   leadId: integer("lead_id"),
   payload: text("payload").notNull().default("{}"),
-  status: text("status", { enum: ["queued", "ok", "failed", "skipped"] }).notNull(),
+  status: text("status", { enum: ["queued", "sending", "ok", "failed", "skipped"] }).notNull(),
   attempts: integer("attempts").notNull().default(0),
   nextTry: text("next_try"),
   httpStatus: integer("http_status"),

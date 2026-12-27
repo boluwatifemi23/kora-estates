@@ -2,13 +2,13 @@
 
 A demo property developer website whose enquiries are scored, assigned to sales agents and followed up automatically, with a real HubSpot CRM connection (from Stage 2).
 
-**Current zip:** `kora-estates-stage1.zip`
+**Current zip:** `kora-estates-stage3.zip`
 
 ## Run it on your laptop (Windows cmd)
 
 ```
 cd /d C:\Users\Hello
-tar -xf "%USERPROFILE%\Downloads\kora-estates-stage1.zip" -C .
+tar -xf "%USERPROFILE%\Downloads\kora-estates-stage3.zip" -C .
 cd kora-estates
 npm install
 npm run db:setup
@@ -25,6 +25,58 @@ Open http://localhost:3000. `npm run db:setup` builds the local database (`local
 - **Behind the form:** each enquiry is scored out of 100, graded Hot, Warm or Cold, given to the next agent in turn, and gets a deal and a first-call timer. A repeat enquiry updates the same buyer and keeps their agent.
 - **Sales console preview** (`/console`): the latest enquiries with score, agent, stage and first-call timer. The full console comes in Stage 3.
 - **Demo clock:** the app runs on Saturday 9 January 2027, 9:00am.
+
+## Stage 2: HubSpot
+
+- **Every enquiry goes to HubSpot** as a contact with a linked deal: name, phone, email, score, grade, agent, estate, source, amount, stage, payment plan and inspection time. A returning buyer updates the same contact instead of creating a duplicate.
+- **Saved first, sent second.** The enquiry is stored in our database, the buyer sees the thank-you page, then the app sends it to HubSpot. If HubSpot is busy (429) or down, it waits and retries after 1, 5 and 30 minutes. A bad request is marked failed with HubSpot's own error message.
+- **HubSpot page** (`/console/hubspot`): connection status, a log of every API call with timings and links into HubSpot, the free-plan contact count, and buttons to:
+  - **Sync now:** send anything waiting and read back stage changes made directly in HubSpot
+  - **Send 25 demo buyers:** fill HubSpot with realistic records to look at
+  - **Retry:** resend anything that failed or was saved before the token was added
+  - **Remove Kora records:** delete every contact and deal the app created
+- **Free plan rules:** 8 custom properties (of 10), agents stored as a property (the plan has 2 users), and our stages mapped onto HubSpot's one deal pipeline.
+- Works without a token: enquiries are kept and marked "Not sent", ready to retry.
+
+### Connect your HubSpot account
+
+1. In HubSpot, go to Settings, then Integrations, then **Private apps** (it may be called **Legacy apps**). Create an app called Kora Estates.
+2. Give it these scopes: `crm.objects.contacts.read`, `crm.objects.contacts.write`, `crm.objects.deals.read`, `crm.objects.deals.write`, `crm.schemas.contacts.write`, `crm.schemas.deals.write`.
+3. Copy the access token into `.env.local` in this folder:
+   ```
+   HUBSPOT_TOKEN=pat-eu1-...
+   ```
+4. Run the one-time setup, then start the app:
+   ```
+   npm run hubspot:setup
+   npm run dev
+   ```
+5. Open http://localhost:3000/console/hubspot and press **Send 25 demo buyers**, then make an enquiry on the website and watch it arrive.
+
+## Stage 3: the sales console
+
+Open http://localhost:3000/console. Use **Viewing as** (top right) to switch between:
+
+- **Zainab Bello, Head of Sales:** the whole team's queue, every lead and deal, and can reassign leads.
+- **Kunle Adeyemi or Ifeoma Nwosu, agents:** only their own buyers. Opening another agent's lead is blocked.
+- **Tobi Akande, Marketing:** sees everything, changes nothing.
+
+What's in it:
+
+- **Today:** the to-do list, most urgent first. "Do now" holds late first calls, first calls due, inspections today, inspections waiting to be marked and offers to send. "Follow up" holds offers to chase, quiet leads and upcoming inspections. Stat cards sit on top, and the manager also gets a team panel and the open pipeline value. Two first calls are late when the demo starts.
+- **Leads:** search by name, phone or email, and filter by grade, stage, estate, source and agent. It shows as a table on a laptop and as cards on a phone.
+- **Lead page:**
+  - contact details, budget, timeline, source and the score with its reasons
+  - the deal's stage bar (click to move it; closing as lost needs a reason)
+  - inspections, with "They came" and "They didn't come" buttons
+  - the full timeline
+- **Actions on the lead page:**
+  - **Call:** tap to call, then log how it went. A reached call stops the first-call timer and moves the deal to Contacted.
+  - **WhatsApp:** six ready messages, filled in with the buyer's name, estate, price and next inspection. One tap opens WhatsApp with the text ready, and the timeline records it.
+  - **Inspection:** book a slot. The deal moves to Inspection booked.
+  - **Note**, and **Reassign** (manager only, with a reason).
+- **Pipeline:** a board by stage with totals and win chances, plus open value, forecast and won in the last 30 days. Drag cards between stages, or drop one on Lost and pick a reason. On a phone, each card has a "Move to" menu. Filter by estate.
+- Every change is written to the timeline and queued for HubSpot.
 
 ## Stack
 

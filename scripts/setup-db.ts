@@ -1,3 +1,4 @@
+export {};
 /* Creates the tables and fills them with demo data. Run any time to reset: npm run db:setup
    Reads .env.local / .env first, so the same command fills your live Turso database. */
 for (const f of [".env.local", ".env"]) {

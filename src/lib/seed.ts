@@ -83,10 +83,11 @@ export async function seedDemo() {
   }
 
   // today's fresh enquiries, for the queue: a few overdue, a few just in
+  // minutes before the demo clock: Femi (hot) and Hauwa (warm) came in on Friday afternoon, so their first calls are already late
   const fresh: [string, string, string, string, string, string, number][] = [
-    ["Adaeze Okonkwo", "kora-heights", "4t", "80+", "3m", "outright", -95],
-    ["Femi Lawal", "kora-gardens", "450", "20-40", "3m", "plan", -50],
-    ["Hauwa Danjuma", "kora-bay", "300", "10-20", "6m", "plan", -150],
+    ["Femi Lawal", "kora-gardens", "450", "20-40", "3m", "outright", -(16 * 60 + 20)],
+    ["Hauwa Danjuma", "kora-bay", "300", "10-20", "3m", "plan", -(19 * 60)],
+    ["Adaeze Okonkwo", "kora-heights", "4t", "80+", "3m", "outright", -40],
     ["Chuka Ekwueme", "kora-court", "3b", "40-80", "6m", "plan", -25],
     ["Ronke Salami", "kora-gardens", "300", "10-20", "later", "unsure", -10],
   ];
