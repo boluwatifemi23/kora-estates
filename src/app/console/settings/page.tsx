@@ -32,7 +32,7 @@ export default async function Settings() {
   return (
     <div className="flex flex-col gap-6">
       <PageHead eyebrow={canEdit ? "Change the rules without a developer" : "Read only for Marketing"} title="Settings" sub="Every change is saved in the audit log below." />
-      <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="grid items-start gap-6 xl:grid-cols-2" data-tour="rules">
         <Card className="p-5"><h2 className="display mb-4 text-xl font-semibold text-plum-800">First-call time limits</h2><LimitsForm limits={limits} canEdit={canEdit} /></Card>
         <Card className="p-5"><h2 className="display text-xl font-semibold text-plum-800">Team</h2><p className="mb-4 text-sm text-muted">Agents who are away are skipped when new leads are shared out. Their current leads stay with them.</p>
           <TeamForm canEdit={canEdit} agents={agents.sort((a, b) => a.order - b.order).map((a) => ({ id: a.id, name: a.name, available: a.available, open: Number(open.find((o) => o.a === a.id)?.n ?? 0) }))} /></Card>

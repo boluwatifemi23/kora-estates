@@ -18,7 +18,9 @@ export function StagePill({ stage, label }: { stage: string; label: string }) {
 }
 
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <section className={clsx("rounded-3xl border border-line bg-white", className)}>{children}</section>;
+  // a Card given its own background (e.g. the dark plum panels) drops the white one, so the text colours stay readable
+  const own = /(^|\s)bg-/.test(className ?? "");
+  return <section className={clsx("rounded-3xl", own ? "" : "border border-line bg-white", className)}>{children}</section>;
 }
 export function PageHead({ eyebrow, title, sub, action }: { eyebrow?: string; title: string; sub?: string; action?: React.ReactNode }) {
   return (

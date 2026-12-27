@@ -42,7 +42,8 @@
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 3px solid var(--color-lime-400); outline-offset: 2px; border-radius: 10px; }
+/* Plum ring with a lime halo: visible on white and on the dark plum panels (WCAG 2.4.7, 1.4.11) */
+:focus-visible { outline: 3px solid var(--color-plum-700); outline-offset: 2px; box-shadow: 0 0 0 6px var(--color-lime-400); border-radius: 10px; }
 ::selection { background: var(--color-lime-300); color: var(--color-plum-950); }
 .tabular { font-variant-numeric: tabular-nums; }
 .display { font-family: var(--font-display); font-variation-settings: "SOFT" 50, "WONK" 0; letter-spacing: -0.02em; }
@@ -51,3 +52,5 @@ body { background: var(--color-mist); color: var(--color-ink); font-family: var(
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+/* the tour card takes focus so screen readers read it; it needs no focus ring of its own */
+[data-tour-card]:focus-visible { outline: none; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }

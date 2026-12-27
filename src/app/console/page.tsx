@@ -60,7 +60,7 @@ export default async function Today() {
       </div>
 
       <div className={`grid items-start gap-6 ${team.length ? "xl:grid-cols-[1fr_360px]" : ""}`}>
-        <section className="min-w-0">
+        <section className="min-w-0" data-tour="now">
           <div className="mb-3 flex items-end justify-between"><h2 className="display text-2xl font-semibold text-plum-800">Do now</h2><p className="text-sm text-muted">{nowItems.length} to do</p></div>
           <QueueList items={nowItems} estateName={estateName} agentName={agentName} whenLabel={whenLabel} showAgent={v.role !== "agent"} limit={12} empty="Nothing urgent. Every new lead has been called." />
           <div className="mb-3 mt-8 flex items-end justify-between"><h2 className="display text-2xl font-semibold text-plum-800">Follow up</h2><p className="text-sm text-muted">{laterItems.length} waiting</p></div>

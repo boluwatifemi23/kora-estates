@@ -42,7 +42,7 @@ export default async function Messages({ searchParams }: { searchParams: Promise
     const items: Msg[] = rows.map(({ m, name }) => ({ id: m.id, leadId: m.leadId, leadName: name, channel: m.channel, template: m.template, label: TEMPLATE_LABEL[m.template] ?? m.template, subject: m.subject, body: m.body, to: m.to, status: m.status, when: fmtWhen(m.at, now) }));
     body = (
       <>
-        <nav className="flex gap-2 overflow-x-auto" aria-label="Filter messages">
+        <nav className="flex gap-2 overflow-x-auto" aria-label="Filter messages" data-tour="messages">
           {[["", "All"], ["email", "Emails to buyers"], ["whatsapp", "WhatsApp"], ["staff", "Alerts to staff"]].map(([k, l]) => (
             <Link key={k} href={`/console/messages${k ? `?ch=${k}` : ""}`} className={`min-h-10 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold ${ch === k ? "border-plum-800 bg-plum-800 text-white" : "border-line bg-white hover:border-plum-300"}`}>{l}</Link>
           ))}

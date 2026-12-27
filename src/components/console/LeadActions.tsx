@@ -35,7 +35,7 @@ export function LeadActions({ leadId, phone, ctx, slots, agents, currentAgent, c
   const primary = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime-400 px-6 font-bold text-plum-950 transition hover:bg-lime-300 disabled:opacity-50";
 
   return (
-    <section className="min-w-0 rounded-3xl border border-line bg-white" aria-label="Actions">
+    <section className="min-w-0 rounded-3xl border border-line bg-white" aria-label="Actions" data-tour="actions">
       <div className="flex gap-1 overflow-x-auto border-b border-line p-2" role="tablist">
         {tabs.map((t) => (
           <button key={t.k} role="tab" aria-selected={tab === t.k} onClick={() => { setTab(t.k); setMsg(null); }} className={clsx("relative flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-semibold", tab === t.k ? "text-plum-950" : "text-muted hover:text-ink")}>

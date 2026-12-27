@@ -29,7 +29,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
         action={<ExportExcel label="Export these to Excel" name={`kora-leads-${now.slice(0, 10)}.xlsx`} rows={[["Received", "Name", "Phone", "Email", "Estate", "Budget", "Buying", "Paying", "Source", "Score", "Grade", "Agent", "Stage", "Deal value (NGN)", "Lost reason"], ...rows.map(({ l, d }) => [l.createdAt.replace("T", " "), l.name, l.phone, l.email ?? "", estate[d?.estate ?? l.estate], BUDGETS.find((b) => b.key === l.budget)?.label ?? "", TIMELINES.find((t) => t.key === l.timeline)?.label ?? "", PAYMENTS.find((p) => p.key === l.payment)?.label ?? "", SOURCE_LABEL[l.source], l.score, l.grade, name[l.agentId ?? ""] ?? "", d ? STAGE_LABEL[d.stage as Stage] : "", d?.amount ?? 0, d?.lostReason ?? ""])]} />} />
       <Suspense><LeadFilters agents={agents.filter((a) => a.role === "agent").map((a) => ({ value: a.id, label: a.name }))} estates={ESTATES.map((e) => ({ value: e.slug, label: e.name }))} showAgent={v.role !== "agent"} /></Suspense>
 
-      <div className="hidden overflow-hidden rounded-3xl border border-line bg-white md:block">
+      <div className="hidden overflow-hidden rounded-3xl border border-line bg-white md:block" data-tour="leads">
         <table className="w-full text-left text-sm">
           <thead className="bg-plum-800 text-xs uppercase tracking-wider text-plum-100"><tr><th className="p-3 pl-5">Buyer</th><th className="p-3">Estate</th><th className="p-3">Score</th><th className="p-3">Stage</th><th className="p-3">Source</th>{v.role !== "agent" && <th className="p-3">Agent</th>}<th className="p-3 pr-5">Received</th></tr></thead>
           <tbody>

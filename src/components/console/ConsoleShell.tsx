@@ -3,7 +3,9 @@ import clsx from "clsx";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, BarChart3, Columns3, Gauge, Mail, Plug, Settings, Users } from "lucide-react";
+import { Suspense } from "react";
+import { ArrowLeft, BarChart3, Columns3, Compass, Gauge, Mail, Plug, Settings, Users } from "lucide-react";
+import { Tour, TourInvite } from "./Tour";
 import { DemoClock } from "./DemoClock";
 import { Mark } from "@/components/site/Logo";
 import { ViewAs } from "./ViewAs";
@@ -19,7 +21,7 @@ const NAV = [
   { href: "/console/settings", label: "Settings", icon: Settings, roles: ["manager", "marketing"] },
 ];
 
-export function ConsoleShell({ viewer, role, clock, badges, children }: { viewer: string; role: Role; clock: string; badges: Record<string, number>; children: React.ReactNode }) {
+export function ConsoleShell({ viewer, role, clock, badges, tourLead, children }: { viewer: string; role: Role; clock: string; badges: Record<string, number>; tourLead: number; children: React.ReactNode }) {
   const path = usePathname();
   const nav = NAV.filter((n) => n.roles.includes(role));
   const isOn = (href: string) => (href === "/console" ? path === "/console" : path.startsWith(href));
@@ -28,7 +30,7 @@ export function ConsoleShell({ viewer, role, clock, badges, children }: { viewer
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-mist lg:pl-64">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-plum-900 p-4 text-plum-100 lg:flex">
+      <aside aria-label="Sidebar" className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-plum-900 p-4 text-plum-100 lg:flex">
         <Link href="/console" className="flex items-center gap-2.5 px-2 py-2"><Mark size={34} /><span className="display text-lg font-semibold text-white">Kora Sales</span></Link>
         <nav className="mt-8 flex flex-col gap-1" aria-label="Console">
           {nav.map((n) => (
@@ -48,18 +50,20 @@ export function ConsoleShell({ viewer, role, clock, badges, children }: { viewer
 
       <header className="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Link href="/console" className="flex items-center gap-2 lg:hidden"><Mark size={32} /><span className="display font-semibold text-plum-800">Kora Sales</span></Link>
+          <Link href="/console" aria-label="Kora Sales, Today" className="flex items-center gap-2 lg:hidden"><Mark size={32} /><span className="display hidden whitespace-nowrap font-semibold text-plum-800 min-[440px]:inline">Kora Sales</span></Link>
           <p className="hidden text-sm text-muted lg:block"><span className="rounded-full bg-lime-400 px-2 py-0.5 text-xs font-bold text-plum-950">Demo</span> Kora Estates is fictional. Changes sync to HubSpot when connected.</p>
           <div className="flex items-center gap-2">
+            <Link href={`${path}?tour=0`} scroll={false} aria-label="Take the tour" className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold text-plum-700 hover:bg-plum-50 sm:px-3"><Compass size={18} /><span className="hidden sm:inline">Tour</span></Link>
             <span className="lg:hidden"><DemoClock clock={clock} compact /></span>
             <ViewAs current={viewer} />
           </div>
         </div>
       </header>
 
+      <Suspense><Tour role={role} leadId={tourLead} /><TourInvite /></Suspense>
       <main id="main" className="mx-auto max-w-7xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">{children}</main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur-md lg:hidden" aria-label="Console">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur-md lg:hidden" aria-label="Console tabs">
         <div className="mx-auto grid max-w-md" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
           {tabs.map((n) => (
             <Link key={n.href} href={n.href} aria-current={isOn(n.href) ? "page" : undefined} className={clsx("relative flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold", isOn(n.href) ? "text-plum-800" : "text-muted")}>

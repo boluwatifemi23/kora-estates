@@ -42,7 +42,7 @@ export function Board({ deals: initial, canAct, estateName }: { deals: BoardDeal
   const lostCount = deals.filter((d) => d.stage === "lost").length;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-tour="board">
       {err && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-danger">{err}</p>}
       <LayoutGroup>
         <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6">

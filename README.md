@@ -2,13 +2,13 @@
 
 A demo property developer website whose enquiries are scored, assigned to sales agents and followed up automatically, with a real HubSpot CRM connection (from Stage 2).
 
-**Current zip:** `kora-estates-stage5.zip`
+**Current zip:** `kora-estates-stage6.zip`
 
 ## Run it on your laptop (Windows cmd)
 
 ```
 cd /d C:\Users\Hello
-tar -xf "%USERPROFILE%\Downloads\kora-estates-stage5.zip" -C .
+tar -xf "%USERPROFILE%\Downloads\kora-estates-stage6.zip" -C .
 cd kora-estates
 npm install
 npm run db:setup
@@ -120,3 +120,10 @@ Kora Estates, its estates, staff and buyers are fictional. Prices are illustrati
 - **Settings** (`/console/settings`): first-call time limits, lead scoring (with a live "try it on a buyer" preview and an option to rescore every open lead), agent availability (away agents are skipped for new leads) and the wording of every automatic email, with merge fields `{first} {agent} {estate} {area} {price} {slot}`.
 - **Audit log**: every settings change is recorded with who, what and when, and can be exported.
 - Only Zainab (manager) can change settings. Tobi (marketing) can read them. Agents don't see Dashboard or Settings.
+
+## Stage 6: tour, accessibility and going live
+
+- **Guided tour**: nine steps through Today, the demo clock, a lead, the pipeline, messages, the dashboard, settings, HubSpot and View as. It opens from **Tour** in the console header, from the website's demo bar, or from the invitation on the first visit. It works on phones, closes with Esc, and switches to the manager's view.
+- **Accessibility**: every page passes axe-core (WCAG 2.1 A and AA plus best practice) at desktop and phone sizes. Focus rings show on light and dark backgrounds, there is a skip link, every button has a name, and animations respect "reduce motion".
+- **Nightly reset**: `/api/cron/reset` (protected by `CRON_SECRET`) clears the demo's HubSpot records and reloads the demo data. `vercel.json` runs it at 3am Lagos time and runs the app in Frankfurt, next to the Turso database.
+- **Going live**: see [DEPLOY.md](DEPLOY.md).

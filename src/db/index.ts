@@ -13,4 +13,5 @@ const client =
 if (process.env.NODE_ENV !== "production") g.__libsql = client;
 
 export const db = drizzle(client, { schema });
+export { client };
 export { schema };

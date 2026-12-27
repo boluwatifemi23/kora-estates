@@ -57,7 +57,7 @@ export default async function HubSpotPage() {
           <SyncButtons connected={connected} failed={notSent} />
         </section>
 
-        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="hubspot">
           {[
             [String(c.ok ?? 0), "operations sent"],
             [String((c.queued ?? 0) + (c.sending ?? 0)), "waiting in the queue"],
@@ -77,7 +77,7 @@ export default async function HubSpotPage() {
           {rows.length === 0 ? (
             <p className="px-5 pb-8 text-muted">Nothing yet. Send an enquiry from the website and it appears here.</p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Sync log, scrolls sideways on small screens">
               <table className="w-full min-w-[820px] text-left text-sm">
                 <thead className="bg-plum-50 text-xs uppercase tracking-wider text-plum-800"><tr><th className="p-3 pl-5">When</th><th className="p-3">What</th><th className="p-3">Buyer</th><th className="p-3">Result</th><th className="p-3">API calls</th><th className="p-3 pr-5">In HubSpot</th></tr></thead>
                 <tbody>

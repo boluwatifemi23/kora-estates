@@ -20,7 +20,7 @@ export function ViewAs({ current }: { current: string }) {
   const me = PERSONAS.find((p) => p.id === current) ?? PERSONAS[0];
   return (
     <div ref={ref} className="relative" data-tour="viewas">
-      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3 text-sm transition hover:border-plum-300">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" aria-label={`Viewing as ${me.label}. Change who you are viewing as`} className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3 text-sm transition hover:border-plum-300">
         <Avatar name={me.label} size={32} />
         <span className="hidden text-left leading-tight sm:block"><span className="block text-[11px] text-muted">Viewing as</span><b>{me.label.split(" ")[0]}</b></span>
         <ChevronDown size={15} className={`transition ${open ? "rotate-180" : ""} ${pending ? "animate-pulse" : ""}`} />
