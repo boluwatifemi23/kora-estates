@@ -2,13 +2,13 @@
 
 A demo property developer website whose enquiries are scored, assigned to sales agents and followed up automatically, with a real HubSpot CRM connection (from Stage 2).
 
-**Current zip:** `kora-estates-stage6.zip`
+**Current zip:** `kora-estates-stage7.zip`
 
 ## Run it on your laptop (Windows cmd)
 
 ```
 cd /d C:\Users\Hello
-tar -xf "%USERPROFILE%\Downloads\kora-estates-stage6.zip" -C .
+tar -xf "%USERPROFILE%\Downloads\kora-estates-stage7.zip" -C .
 cd kora-estates
 npm install
 npm run db:setup
@@ -127,3 +127,7 @@ Kora Estates, its estates, staff and buyers are fictional. Prices are illustrati
 - **Accessibility**: every page passes axe-core (WCAG 2.1 A and AA plus best practice) at desktop and phone sizes. Focus rings show on light and dark backgrounds, there is a skip link, every button has a name, and animations respect "reduce motion".
 - **Nightly reset**: `/api/cron/reset` (protected by `CRON_SECRET`) clears the demo's HubSpot records and reloads the demo data. `vercel.json` runs it at 3am Lagos time and runs the app in Frankfurt, next to the Turso database.
 - **Going live**: see [DEPLOY.md](DEPLOY.md).
+
+## Showcase page
+
+`/case-study` is a public "How it was built" page for employers: the problem, what was built, the stack, and 15 screenshots from the live system (buyer journey, real emails, sales console, HubSpot CRM setup and dashboard), each opening full size. It links to the live site, the console tour, the case study PDF (`/cs/Kora_Estates_Case_Study.pdf`), LinkedIn and email. The demo bar and footer link to it.

@@ -21,6 +21,7 @@ export function Footer() {
           <p className="text-sm font-semibold uppercase tracking-wider text-lime-400">About this demo</p>
           <ul className="mt-3 space-y-2 text-[15px]">
             <li><Link href="/console" className="hover:text-white">Sales console</Link></li>
+            <li><Link href="/case-study" className="hover:text-white">How it was built</Link></li>
             <li><Link href="/privacy" className="hover:text-white">Privacy note</Link></li>
             <li>Built by Aguedu Uchechukwu Gloria</li>
           </ul>

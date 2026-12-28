@@ -17,6 +17,7 @@ export function DemoBar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[13px] sm:px-6">
         <p><b>Demo site.</b> <span className="hidden sm:inline">Kora Estates is a fictional developer; enquiries go into a real HubSpot CRM.</span><span className="sm:hidden">Kora Estates is fictional.</span></p>
         <span className="flex shrink-0 items-center gap-4">
+          <Link href="/case-study" className="hidden font-semibold underline underline-offset-4 md:inline">How it was built</Link>
           <Link href="/console?tour=0" className="hidden font-semibold underline underline-offset-4 sm:inline">Take the 2-minute tour</Link>
           <Link href="/console" className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline">Sales console <ArrowUpRight size={14} /></Link>
         </span>
